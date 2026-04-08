@@ -1,18 +1,18 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 
-const apiKey = process.env.API_KEY || ''; // In a real scenario, this is injected securely
+const apiKey = process.env.GEMINI_API_KEY || '';
 
 let chatSession: Chat | null = null;
 
 export const initializeChat = () => {
   if (!apiKey) {
-    console.warn("Gemini API Key is missing.");
+    console.warn("Gemini API Key is missing. Please add GEMINI_API_KEY to your environment variables via the Settings menu.");
     return;
   }
   const ai = new GoogleGenAI({ apiKey });
   
   chatSession = ai.chats.create({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-2.0-flash',
     config: {
       systemInstruction: `You are Mutual Funds Pro AI, an expert financial assistant specializing in mutual funds, investment perception, and portfolio behavior. 
       Help users understand risk, fund structures (Equity, Debt, Hybrid), and analyze market trends. 
